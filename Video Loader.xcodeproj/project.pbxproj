@@ -16,8 +16,8 @@
 			dependencies = (
 				7D1000000000000000000102 /* PBXTargetDependency */,
 			);
-			name = "Web";
-			productName = "Web";
+			name = Web;
+			productName = Web;
 		};
 		7D1000000000000000000070 /* Generate Build Number */ = {
 			isa = PBXAggregateTarget;
@@ -105,7 +105,7 @@
 		7D1000000000000000000013 /* Video Loader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Video Loader.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D1000000000000000000014 /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D10000000000000000000F0 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		7D10000000000000000000F1 /* Plan.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Docs/Plan.md; sourceTree = "<group>"; };
+		7D10000000000000000000F1 /* Docs/Plan.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Docs/Plan.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -241,7 +241,7 @@
 			isa = PBXGroup;
 			children = (
 				7D10000000000000000000F0 /* README.md */,
-				7D10000000000000000000F1 /* Plan.md */,
+				7D10000000000000000000F1 /* Docs/Plan.md */,
 				7D100000000000000000030C /* Config */,
 				7D1000000000000000000312 /* Icon */,
 				7D1000000000000000000313 /* Design */,
@@ -319,11 +319,11 @@
 				7D100000000000000000030F /* Mac/Resources */,
 				7D1000000000000000000312 /* Icon */,
 			);
-			name = "Mac";
+			name = Mac;
 			packageProductDependencies = (
 				7D1000000000000000000201 /* VideoLoaderKit */,
 			);
-			productName = "Mac";
+			productName = Mac;
 			productReference = 7D1000000000000000000010 /* Video Loader.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -376,11 +376,11 @@
 				7D100000000000000000030A /* iOS/Shared */,
 				7D1000000000000000000312 /* Icon */,
 			);
-			name = "iOS";
+			name = iOS;
 			packageProductDependencies = (
 				7D1000000000000000000203 /* VideoLoaderKit */,
 			);
-			productName = "iOS";
+			productName = iOS;
 			productReference = 7D1000000000000000000013 /* Video Loader.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -806,7 +806,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mac";
 				PRODUCT_MODULE_NAME = VideoLoader;
@@ -840,7 +840,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mac";
 				PRODUCT_MODULE_NAME = VideoLoader;
@@ -938,7 +938,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = VideoLoader;
-				CODE_SIGN_ENTITLEMENTS = "iOS/Support/iOS.entitlements";
+				CODE_SIGN_ENTITLEMENTS = iOS/Support/iOS.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -967,7 +967,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = VideoLoader;
-				CODE_SIGN_ENTITLEMENTS = "iOS/Support/iOS.entitlements";
+				CODE_SIGN_ENTITLEMENTS = iOS/Support/iOS.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -996,7 +996,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = iOS/Support/iOS-Share.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "iOS/Support/iOS-Share.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -1026,7 +1026,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = iOS/Support/iOS-Share.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "iOS/Support/iOS-Share.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
