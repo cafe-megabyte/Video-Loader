@@ -64,7 +64,6 @@ final class AppModel {
 
     func launch() {
         Notifier.requestAuthorization()
-        applyDockIcon()
         lanClient.startBrowsing()
         if isClient {
             // Every start as a client: delete yt-dlp if anything is left (paired before this rule, the removal was
@@ -340,8 +339,28 @@ final class AppModel {
 
     // MARK: Dock, menu bar, login item
 
+    /// Dock icon, and with it the app's menu bar: always when the setting is on, otherwise while a window is open
+    /// (also minimized, so it can be brought back from the Dock).
     func applyDockIcon() {
-        NSApp.setActivationPolicy(settings.showDockIcon ? .regular : .accessory)
+        setActivationPolicy(settings.showDockIcon || Self.hasOpenWindow ? .regular : .accessory)
+    }
+
+    /// Call before a window is brought up: switching to .regular before the window activates shows the menu bar
+    /// right away (switching afterwards can leave the previous app's menu bar until the next app switch).
+    func willShowWindow() {
+        setActivationPolicy(.regular)
+    }
+
+    private func setActivationPolicy(_ policy: NSApplication.ActivationPolicy) {
+        if NSApp.activationPolicy() != policy { NSApp.setActivationPolicy(policy) }
+    }
+
+    /// Every window with a title bar counts (main window, Settings, Licenses, About panel); the menu bar extra and
+    /// AppKit's helper windows have none.
+    private static var hasOpenWindow: Bool {
+        NSApp.windows.contains { w in
+            (w.isVisible || w.isMiniaturized) && w.styleMask.contains(.titled)
+        }
     }
 
     var launchAtLogin: Bool {

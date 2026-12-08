@@ -235,6 +235,7 @@ struct JobRow: View {
 struct MenuBarContent: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         Text(model.roleText)
@@ -245,10 +246,15 @@ struct MenuBarContent: View {
         Divider()
         ClipboardURLButton(model: model)
         Button("Fenster öffnen") {
+            model.willShowWindow()
             openWindow(id: "main")
             NSApp.activate()
         }
-        SettingsLink { Text("Einstellungen …") }
+        Button("Einstellungen …") {
+            model.willShowWindow()
+            openSettings()
+            NSApp.activate()
+        }
         Divider()
         Button("Beenden") { NSApp.terminate(nil) }
             .keyboardShortcut("q")

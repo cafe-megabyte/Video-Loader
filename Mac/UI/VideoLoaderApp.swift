@@ -70,6 +70,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         model.launch()
+        // Dock icon follows the windows (see AppModel.applyDockIcon). Windows opened by SwiftUI (Settings, the
+        // window at launch) are caught when they become key; closing is checked after the window is gone.
+        let center = NotificationCenter.default
+        center.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { [model] _ in
+            MainActor.assumeIsolated { model.applyDockIcon() }
+        }
+        center.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { [model] _ in
+            DispatchQueue.main.async { model.applyDockIcon() }
+        }
+        // SwiftUI puts the launch window on screen after this method returns.
+        DispatchQueue.main.async { [model] in model.applyDockIcon() }
     }
 
     /// The app keeps running when the last window closes (menu bar, server, downloads).
@@ -137,6 +148,7 @@ enum ClipboardURL {
     /// Brings the main window to the front first: the format sheet and alerts live there, so without a visible
     /// window (menu-bar-only mode, window closed) the analysis would run unseen.
     static func loadFromClipboard(_ model: AppModel, openWindow: OpenWindowAction) {
+        model.willShowWindow()
         openWindow(id: "main")
         NSApp.activate()
         if let url = read() {
