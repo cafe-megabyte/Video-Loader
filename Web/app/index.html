@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Video Loader</title>
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
+<!-- iOS takes the home-screen icon only from here (PNG, no SVG). build.sh renders it and the manifest PNGs from the app
+     icon (Web/tools/web-icons.swift), transparent: iOS puts it on a light or dark plate to match the home screen. -->
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Video Loader">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/theme.css">
+<script src="/app/formats.js" defer></script>
+<script src="/app/qr.js" defer></script>
+<script src="/app/app.js" defer></script>
+</head>
+<body>
+<noscript><p class="noscript">Video Loader braucht JavaScript.</p></noscript>
+
+<!-- Login: QR code for the app (always, also on the iPhone, so another device can approve this browser) -->
+<main id="login" class="login" hidden>
+  <img class="logo" src="/app/icon.svg" alt="" width="72" height="72">
+  <h1>Video Loader</h1>
+  <p class="lead">Mit der Video-Loader-App auf einem eingerichteten iPhone scannen und bestätigen.</p>
+  <div id="login-qr" class="qr" aria-label="QR-Code zum Anmelden"></div>
+  <p id="login-status" class="muted" role="status"></p>
+  <p><a id="login-link" class="button" href="#">… oder per App autorisieren</a></p>
+  <p><button id="login-renew" class="link" type="button" hidden>Neuen Code erzeugen</button></p>
+</main>
+
+<!-- Magic link: redeemed only after a click, so link previews and mail/chat scanners that run JavaScript cannot use it up -->
+<main id="magic" class="login" hidden>
+  <img class="logo" src="/app/icon.svg" alt="" width="72" height="72">
+  <h1>Video Loader</h1>
+  <p class="lead">Diesen Browser mit dem Magic-Link anmelden?</p>
+  <p id="magic-device" class="muted small"></p>
+  <div class="buttons magic-buttons">
+    <button id="magic-cancel" type="button">Abbrechen</button>
+    <button id="magic-ok" type="button" class="primary">Anmelden</button>
+  </div>
+  <p id="magic-status" class="muted small" role="status">Der Link gilt nur einmal und wird erst mit „Anmelden“ eingelöst.</p>
+</main>
+
+<!-- Main view -->
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <img class="bar-logo" src="/app/icon.svg" alt="" width="28" height="28">
+    <div class="bar-title">
+      <h1>Downloads</h1>
+      <span id="status" class="muted"></span>
+    </div>
+    <button id="btn-sessions" type="button" class="plain">Sitzungen</button>
+    <button id="btn-logout" type="button" class="plain">Abmelden</button>
+  </header>
+  <main class="content">
+    <form id="url-form" class="url-form">
+      <input id="url" type="text" inputmode="url" placeholder="Video-URL" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <button type="submit" class="primary">Analysieren</button>
+    </form>
+    <div class="list-head">
+      <h2>Liste</h2>
+      <button id="btn-clear" type="button" class="plain">Leeren</button>
+    </div>
+    <ul id="jobs" class="jobs"></ul>
+    <p id="jobs-empty" class="empty muted">Keine Downloads</p>
+  </main>
+</div>
+
+<!-- Analysis and format choice -->
+<dialog id="sheet" class="sheet">
+  <div id="sheet-busy" class="busy">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="sheet-busy-text">Analyse auf dem Mac …</p>
+    <p id="sheet-busy-url" class="muted small ellipsis"></p>
+    <button type="button" data-close>Abbrechen</button>
+  </div>
+  <form id="sheet-form" method="dialog" hidden>
+    <header class="sheet-head">
+      <button type="button" class="plain" data-close>Abbrechen</button>
+      <h2>Formate</h2>
+      <button id="sheet-send" type="submit" class="primary">Senden</button>
+    </header>
+    <div class="sheet-body">
+      <div class="probe">
+        <img id="probe-thumb" alt="" hidden>
+        <div>
+          <p id="probe-title" class="probe-title"></p>
+          <p id="probe-meta" class="muted small"></p>
+        </div>
+      </div>
+      <div id="playlist-scope" class="segmented" role="radiogroup" aria-label="Umfang" hidden>
+        <button type="button" data-scope="one">Nur dieses Video</button>
+        <button type="button" data-scope="all"></button>
+      </div>
+      <p id="playlist-note" class="note" hidden></p>
+      <div class="segmented" role="radiogroup" aria-label="Vorschlag">
+        <button type="button" data-mode="bestQuality">Beste Qualität</button>
+        <button type="button" data-mode="bestMP4">Bestes MP4</button>
+      </div>
+      <p id="target" class="target"></p>
+      <p id="mode-hint" class="muted small" hidden></p>
+      <p id="reason" class="muted small" hidden></p>
+      <div id="tracks">
+        <div class="segmented" role="radiogroup" aria-label="Liste">
+          <button type="button" data-list="video">Video</button>
+          <button type="button" data-list="audio">Audio</button>
+        </div>
+        <p id="list-hint" class="muted small" hidden></p>
+        <div id="format-list" class="format-list"></div>
+      </div>
+      <label id="alt-row" class="switch-row" hidden>
+        <span>Alternative yt-dlp-Version</span>
+        <input id="alt" type="checkbox" role="switch">
+      </label>
+    </div>
+  </form>
+</dialog>
+
+<!-- Sessions and magic links -->
+<dialog id="sessions" class="sheet">
+  <header class="sheet-head">
+    <span></span>
+    <h2>Sitzungen</h2>
+    <button type="button" class="primary" data-close>Fertig</button>
+  </header>
+  <div class="sheet-body">
+    <section>
+      <h3>Aktive Sitzungen</h3>
+      <ul id="session-list" class="rows"></ul>
+    </section>
+    <section>
+      <h3>Magic-Link</h3>
+      <p class="muted small">Ein Link zum Weitergeben: Wer ihn öffnet, ist in seinem Browser angemeldet. Er gilt nur einmal und läuft ab.</p>
+      <div id="magic-new" class="magic" hidden>
+        <input id="magic-url" type="text" readonly>
+        <div class="buttons">
+          <button id="magic-copy" type="button">Kopieren</button>
+          <button id="magic-share" type="button" hidden>Teilen …</button>
+          <button id="magic-qr-btn" type="button">QR-Code</button>
+        </div>
+        <div id="magic-qr" class="qr small-qr" hidden></div>
+        <p id="magic-expiry" class="muted small"></p>
+      </div>
+      <button id="magic-create" type="button" class="primary">Magic-Link erzeugen</button>
+      <ul id="link-list" class="rows"></ul>
+    </section>
+  </div>
+</dialog>
+
+<!-- Direct URL of one format -->
+<dialog id="url-dialog" class="ask url-dialog">
+  <form method="dialog">
+    <h2>Direkte URL</h2>
+    <p id="url-title" class="url-title"></p>
+    <textarea id="url-text" readonly rows="4" spellcheck="false" aria-label="Direkte URL"></textarea>
+    <p id="url-note" class="small"></p>
+    <div class="buttons">
+      <button id="url-share" type="button" hidden>Teilen …</button>
+      <button id="url-copy" type="button">Kopieren</button>
+      <button value="done" type="submit" class="primary">Fertig</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Yes/no question -->
+<dialog id="ask" class="ask">
+  <form method="dialog">
+    <h2 id="ask-title"></h2>
+    <p id="ask-text"></p>
+    <div class="buttons">
+      <button value="no" type="submit">Abbrechen</button>
+      <button id="ask-ok" value="yes" type="submit" class="primary"></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

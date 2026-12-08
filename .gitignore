@@ -1,0 +1,14 @@
+# Secrets and local configuration (not in version control)
+Config/Config.json
+Config/*.p8
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+.DS_Store
+
+# Personal signing overrides (see Config/Signing.xcconfig)
+Config/Signing.local.xcconfig

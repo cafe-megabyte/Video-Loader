@@ -1,0 +1,12 @@
+// Video Loader – signing and identifiers, used by every target (base configuration of the project).
+//
+// To build with your own Apple Developer team, create Config/Signing.local.xcconfig (not under version
+// control) and set both values there, for example:
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   BUNDLE_ID_PREFIX = com.example
+// All bundle IDs, the App Group and the keychain group are derived from BUNDLE_ID_PREFIX.
+
+DEVELOPMENT_TEAM = 7V6H28ZHKW
+BUNDLE_ID_PREFIX = de.cafe-megabyte
+
+#include? "Signing.local.xcconfig"

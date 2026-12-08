@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="142 160 740 740">
+<!-- Video Loader – web app icon: the app icon's sphere, play triangle and tray without a background (transparent),
+     coloured for the light or dark appearance. -->
+<style>
+.s0{stop-color:#A8D4FF}.s1{stop-color:#3F78F2}.s2{stop-color:#16288C}
+.t0{stop-color:#C4E2FF}.t1{stop-color:#86B8FF}
+.r0,.r2{stop-color:#3461F2;stop-opacity:.25}.r1{stop-color:#3461F2}
+@media (prefers-color-scheme: dark){
+.s0{stop-color:#FFFFFF}.s1{stop-color:#E4EFFF}.s2{stop-color:#8AB4FF}
+.t0{stop-color:#4AA6FF}.t1{stop-color:#2340D6}
+.r0,.r2{stop-color:#B8D8FF;stop-opacity:.2}.r1{stop-color:#B8D8FF}
+}
+</style>
+<defs>
+<radialGradient id="s" cx="0.38" cy="0.32" r="0.75"><stop offset="0" class="s0"/><stop offset="0.5" class="s1"/><stop offset="1" class="s2"/></radialGradient>
+<linearGradient id="t" x1="0" y1="368.64" x2="0" y2="563.2" gradientUnits="userSpaceOnUse"><stop offset="0" class="t0"/><stop offset="1" class="t1"/></linearGradient>
+<linearGradient id="r" x1="245.76" y1="0" x2="778.24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" class="r0"/><stop offset="0.5" class="r1"/><stop offset="1" class="r2"/></linearGradient>
+</defs>
+<circle cx="512" cy="450.56" r="276.48" fill="url(#s)"/>
+<path d="M389.12 368.64 L634.88 368.64 L512 563.2 Z" fill="url(#t)" stroke="url(#t)" stroke-width="61.44" stroke-linejoin="round"/>
+<rect x="245.76" y="839.68" width="532.48" height="51.2" rx="25.6" fill="url(#r)"/>
+</svg>

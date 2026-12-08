@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E2E31"/><stop offset="1" stop-color="#0B0B0C"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="573" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.08"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.35"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<radialGradient id="s" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#A8D4FF"/><stop offset="0.5" stop-color="#3F78F2"/><stop offset="1" stop-color="#16288C"/></radialGradient>
+<linearGradient id="t" x1="0" y1="368.64" x2="0" y2="563.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="r" x1="245.76" y1="0" x2="778.24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5C9CFF" stop-opacity="0.15"/><stop offset="0.5" stop-color="#B8D8FF"/><stop offset="1" stop-color="#5C9CFF" stop-opacity="0.15"/></linearGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<path d="M0 0 H1024 V430 Q512 573 0 430 Z" fill="url(#sheen)"/>
+<ellipse cx="512" cy="747.52" rx="266.24" ry="51.2" fill="url(#shadow)"/>
+<circle cx="512" cy="450.56" r="276.48" fill="url(#s)"/>
+<path d="M389.12 368.64 L634.88 368.64 L512 563.2 Z" fill="url(#t)" stroke="url(#t)" stroke-width="61.44" stroke-linejoin="round"/>
+<rect x="245.76" y="839.68" width="532.48" height="51.2" rx="25.6" fill="url(#r)"/>
+</svg>

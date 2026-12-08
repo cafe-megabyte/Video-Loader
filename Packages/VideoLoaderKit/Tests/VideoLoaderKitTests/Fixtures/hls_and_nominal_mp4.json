@@ -1,0 +1,8 @@
+{"id": "x", "title": "HLS and nominal MP4", "duration": 603, "webpage_url": "https://example.com/watch/1/", "formats": [
+  {"format_id": "240p-1000k", "ext": "mp4", "height": 240, "tbr": 1000, "filesize_approx": 75375000},
+  {"format_id": "1080p-4000k", "ext": "mp4", "height": 1080, "tbr": 4000, "filesize_approx": 301500000},
+  {"format_id": "hls-461", "ext": "mp4", "protocol": "m3u8_native", "vcodec": "avc1.42c00d", "acodec": "mp4a.40.2",
+   "width": 320, "height": 240, "fps": 30, "tbr": 461.86},
+  {"format_id": "hls-3743", "ext": "mp4", "protocol": "m3u8_native", "vcodec": "avc1.640028", "acodec": "mp4a.40.2",
+   "width": 1920, "height": 1080, "fps": 30, "tbr": 3743.5}
+]}

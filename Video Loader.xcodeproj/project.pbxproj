@@ -1,0 +1,1150 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		7D1000000000000000000040 /* Web */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 7D1000000000000000000042 /* Build configuration list for PBXAggregateTarget "Web" */;
+			buildPhases = (
+				7D1000000000000000000041 /* Build Web Package */,
+			);
+			dependencies = (
+				7D1000000000000000000102 /* PBXTargetDependency */,
+			);
+			name = "Web";
+			productName = "Web";
+		};
+		7D1000000000000000000070 /* Generate Build Number */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 7D1000000000000000000072 /* Build configuration list for PBXAggregateTarget "Generate Build Number" */;
+			buildPhases = (
+				7D1000000000000000000071 /* Generate Build Number */,
+			);
+			dependencies = (
+			);
+			name = "Generate Build Number";
+			productName = "Generate Build Number";
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		7D1000000000000000000211 /* VideoLoaderKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7D1000000000000000000201 /* VideoLoaderKit */; };
+		7D1000000000000000000212 /* VideoLoaderKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7D1000000000000000000202 /* VideoLoaderKit */; };
+		7D1000000000000000000213 /* VideoLoaderKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7D1000000000000000000203 /* VideoLoaderKit */; };
+		7D1000000000000000000214 /* VideoLoaderKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7D1000000000000000000204 /* VideoLoaderKit */; };
+		7D1000000000000000000220 /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7D1000000000000000000014 /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7D1000000000000000000101 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D1000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D1000000000000000000070;
+			remoteInfo = "Generate Build Number";
+		};
+		7D1000000000000000000103 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D1000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D1000000000000000000070;
+			remoteInfo = "Generate Build Number";
+		};
+		7D1000000000000000000105 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D1000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D1000000000000000000070;
+			remoteInfo = "Generate Build Number";
+		};
+		7D1000000000000000000107 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D1000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D1000000000000000000070;
+			remoteInfo = "Generate Build Number";
+		};
+		7D1000000000000000000109 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D1000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D1000000000000000000070;
+			remoteInfo = "Generate Build Number";
+		};
+		7D100000000000000000010B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D1000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D10000000000000000000B0;
+			remoteInfo = "iOS Share";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7D10000000000000000000A5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7D1000000000000000000220 /* ShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		7D1000000000000000000010 /* Video Loader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Video Loader.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D1000000000000000000012 /* MacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D1000000000000000000013 /* Video Loader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Video Loader.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D1000000000000000000014 /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D10000000000000000000F0 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		7D10000000000000000000F1 /* Plan.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Docs/Plan.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		7D1000000000000000000300 /* Mac/Tools */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/Tools;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000301 /* Mac/Engine */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/Engine;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000302 /* Mac/LAN */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/LAN;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000303 /* Mac/Relay */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/Relay;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000304 /* Mac/UI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/UI;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000305 /* Mac/Settings */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/Settings;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000306 /* Mac/Support */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/Support;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000307 /* MacTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacTests;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000308 /* iOS/App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iOS/App;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000309 /* iOS/ShareExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iOS/ShareExtension;
+			sourceTree = "<group>";
+		};
+		7D100000000000000000030A /* iOS/Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iOS/Shared;
+			sourceTree = "<group>";
+		};
+		7D100000000000000000030B /* iOS/Support */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iOS/Support;
+			sourceTree = "<group>";
+		};
+		7D100000000000000000030C /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		7D100000000000000000030D /* Web */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Web;
+			sourceTree = "<group>";
+		};
+		7D100000000000000000030E /* Vendor */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		7D100000000000000000030F /* Mac/Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac/Resources;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000312 /* Icon */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Icon;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000313 /* Design */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Design;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7D1000000000000000000022 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1000000000000000000211 /* VideoLoaderKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1000000000000000000052 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1000000000000000000212 /* VideoLoaderKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D10000000000000000000A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1000000000000000000213 /* VideoLoaderKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D10000000000000000000B2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1000000000000000000214 /* VideoLoaderKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7D1000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				7D10000000000000000000F0 /* README.md */,
+				7D10000000000000000000F1 /* Plan.md */,
+				7D100000000000000000030C /* Config */,
+				7D1000000000000000000312 /* Icon */,
+				7D1000000000000000000313 /* Design */,
+				7D1000000000000000000310 /* Mac */,
+				7D1000000000000000000307 /* MacTests */,
+				7D1000000000000000000311 /* iOS */,
+				7D100000000000000000030D /* Web */,
+				7D100000000000000000030E /* Vendor */,
+				7D1000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7D1000000000000000000010 /* Video Loader.app */,
+				7D1000000000000000000012 /* MacTests.xctest */,
+				7D1000000000000000000013 /* Video Loader.app */,
+				7D1000000000000000000014 /* ShareExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000310 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				7D1000000000000000000300 /* Mac/Tools */,
+				7D1000000000000000000301 /* Mac/Engine */,
+				7D1000000000000000000302 /* Mac/LAN */,
+				7D1000000000000000000303 /* Mac/Relay */,
+				7D1000000000000000000304 /* Mac/UI */,
+				7D1000000000000000000305 /* Mac/Settings */,
+				7D100000000000000000030F /* Mac/Resources */,
+				7D1000000000000000000306 /* Mac/Support */,
+			);
+			name = Mac;
+			sourceTree = "<group>";
+		};
+		7D1000000000000000000311 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				7D1000000000000000000308 /* iOS/App */,
+				7D1000000000000000000309 /* iOS/ShareExtension */,
+				7D100000000000000000030A /* iOS/Shared */,
+				7D100000000000000000030B /* iOS/Support */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7D1000000000000000000020 /* Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D1000000000000000000026 /* Build configuration list for PBXNativeTarget "Mac" */;
+			buildPhases = (
+				7D1000000000000000000021 /* Sources */,
+				7D1000000000000000000022 /* Frameworks */,
+				7D1000000000000000000023 /* Resources */,
+				7D1000000000000000000024 /* Build Helpers and Licenses (ffmpeg, QuickJS-ng) */,
+				7D1000000000000000000025 /* Embed Configuration */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D1000000000000000000104 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7D1000000000000000000300 /* Mac/Tools */,
+				7D1000000000000000000301 /* Mac/Engine */,
+				7D1000000000000000000302 /* Mac/LAN */,
+				7D1000000000000000000303 /* Mac/Relay */,
+				7D1000000000000000000304 /* Mac/UI */,
+				7D1000000000000000000305 /* Mac/Settings */,
+				7D100000000000000000030F /* Mac/Resources */,
+				7D1000000000000000000312 /* Icon */,
+			);
+			name = "Mac";
+			packageProductDependencies = (
+				7D1000000000000000000201 /* VideoLoaderKit */,
+			);
+			productName = "Mac";
+			productReference = 7D1000000000000000000010 /* Video Loader.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7D1000000000000000000050 /* Mac Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D1000000000000000000056 /* Build configuration list for PBXNativeTarget "Mac Tests" */;
+			buildPhases = (
+				7D1000000000000000000051 /* Sources */,
+				7D1000000000000000000052 /* Frameworks */,
+				7D1000000000000000000053 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D1000000000000000000106 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7D1000000000000000000300 /* Mac/Tools */,
+				7D1000000000000000000301 /* Mac/Engine */,
+				7D1000000000000000000302 /* Mac/LAN */,
+				7D1000000000000000000303 /* Mac/Relay */,
+				7D1000000000000000000307 /* MacTests */,
+			);
+			name = "Mac Tests";
+			packageProductDependencies = (
+				7D1000000000000000000202 /* VideoLoaderKit */,
+			);
+			productName = "Mac Tests";
+			productReference = 7D1000000000000000000012 /* MacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7D10000000000000000000A0 /* iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D10000000000000000000A6 /* Build configuration list for PBXNativeTarget "iOS" */;
+			buildPhases = (
+				7D10000000000000000000A1 /* Sources */,
+				7D10000000000000000000A2 /* Frameworks */,
+				7D10000000000000000000A3 /* Resources */,
+				7D10000000000000000000A4 /* Embed Configuration */,
+				7D10000000000000000000A5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D1000000000000000000108 /* PBXTargetDependency */,
+				7D100000000000000000010C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7D1000000000000000000308 /* iOS/App */,
+				7D100000000000000000030A /* iOS/Shared */,
+				7D1000000000000000000312 /* Icon */,
+			);
+			name = "iOS";
+			packageProductDependencies = (
+				7D1000000000000000000203 /* VideoLoaderKit */,
+			);
+			productName = "iOS";
+			productReference = 7D1000000000000000000013 /* Video Loader.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7D10000000000000000000B0 /* iOS Share */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D10000000000000000000B6 /* Build configuration list for PBXNativeTarget "iOS Share" */;
+			buildPhases = (
+				7D10000000000000000000B1 /* Sources */,
+				7D10000000000000000000B2 /* Frameworks */,
+				7D10000000000000000000B3 /* Resources */,
+				7D10000000000000000000B4 /* Embed Configuration */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D100000000000000000010A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7D1000000000000000000309 /* iOS/ShareExtension */,
+				7D100000000000000000030A /* iOS/Shared */,
+			);
+			name = "iOS Share";
+			packageProductDependencies = (
+				7D1000000000000000000204 /* VideoLoaderKit */,
+			);
+			productName = "iOS Share";
+			productReference = 7D1000000000000000000014 /* ShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7D1000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					7D1000000000000000000020 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					7D1000000000000000000040 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					7D1000000000000000000050 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					7D1000000000000000000070 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					7D10000000000000000000A0 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					7D10000000000000000000B0 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 7D1000000000000000000004 /* Build configuration list for PBXProject "Video Loader" */;
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = 7D1000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7D1000000000000000000200 /* XCLocalSwiftPackageReference "Packages/VideoLoaderKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7D1000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7D1000000000000000000020 /* Mac */,
+				7D1000000000000000000050 /* Mac Tests */,
+				7D10000000000000000000A0 /* iOS */,
+				7D10000000000000000000B0 /* iOS Share */,
+				7D1000000000000000000040 /* Web */,
+				7D1000000000000000000070 /* Generate Build Number */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7D1000000000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1000000000000000000053 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D10000000000000000000A3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D10000000000000000000B3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		7D1000000000000000000024 /* Build Helpers and Licenses (ffmpeg, QuickJS-ng) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Helpers and Licenses (ffmpeg, QuickJS-ng)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/zsh;
+			shellScript = "set -e\nHELPERS=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Helpers\"\n/bin/zsh \"$SRCROOT/Vendor/Build/build-ffmpeg.sh\" \"$HELPERS\"\n/bin/zsh \"$SRCROOT/Vendor/Build/build-quickjs.sh\" \"$HELPERS\"\n/bin/zsh \"$SRCROOT/Vendor/Build/licenses.sh\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Licenses\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7D1000000000000000000025 /* Embed Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Config/Config.json",
+				"$(SRCROOT)/Web/build.sh",
+				"$(SRCROOT)/Web/tools/buildconfig.js",
+			);
+			name = "Embed Configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/VideoLoaderConfig.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/zsh;
+			shellScript = "exec /bin/zsh \"$SRCROOT/Web/build.sh\" mac \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7D1000000000000000000041 /* Build Web Package */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Web Package";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/zsh;
+			shellScript = "exec /bin/zsh \"$SRCROOT/Web/build.sh\" web\n";
+			showEnvVarsInLog = 0;
+		};
+		7D1000000000000000000071 /* Generate Build Number */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Generate Build Number";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(PROJECT_TEMP_DIR)/BuildNumber.c",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "mkdir -p \"${PROJECT_TEMP_DIR}\"\nprintf '#define BUILD_NUMBER_VALUE %s\\n' \"$(date '+%Y%m%d.%H%M%S')\" > \"${PROJECT_TEMP_DIR}/BuildNumber.c\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7D10000000000000000000A4 /* Embed Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Config/Config.json",
+				"$(SRCROOT)/Web/build.sh",
+				"$(SRCROOT)/Web/tools/buildconfig.js",
+			);
+			name = "Embed Configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/VideoLoaderConfig.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/zsh;
+			shellScript = "exec /bin/zsh \"$SRCROOT/Web/build.sh\" ios \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7D10000000000000000000B4 /* Embed Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Config/Config.json",
+				"$(SRCROOT)/Web/build.sh",
+				"$(SRCROOT)/Web/tools/buildconfig.js",
+			);
+			name = "Embed Configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/VideoLoaderConfig.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/zsh;
+			shellScript = "exec /bin/zsh \"$SRCROOT/Web/build.sh\" ios \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7D1000000000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1000000000000000000051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D10000000000000000000A1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D10000000000000000000B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7D1000000000000000000102 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D1000000000000000000070 /* Generate Build Number */;
+			targetProxy = 7D1000000000000000000101 /* PBXContainerItemProxy */;
+		};
+		7D1000000000000000000104 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D1000000000000000000070 /* Generate Build Number */;
+			targetProxy = 7D1000000000000000000103 /* PBXContainerItemProxy */;
+		};
+		7D1000000000000000000106 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D1000000000000000000070 /* Generate Build Number */;
+			targetProxy = 7D1000000000000000000105 /* PBXContainerItemProxy */;
+		};
+		7D1000000000000000000108 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D1000000000000000000070 /* Generate Build Number */;
+			targetProxy = 7D1000000000000000000107 /* PBXContainerItemProxy */;
+		};
+		7D100000000000000000010A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D1000000000000000000070 /* Generate Build Number */;
+			targetProxy = 7D1000000000000000000109 /* PBXContainerItemProxy */;
+		};
+		7D100000000000000000010C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D10000000000000000000B0 /* iOS Share */;
+			targetProxy = 7D100000000000000000010B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		7D1000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 7D100000000000000000030C /* Config */;
+			baseConfigurationReferenceRelativePath = Signing.xcconfig;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		7D1000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 7D100000000000000000030C /* Config */;
+			baseConfigurationReferenceRelativePath = Signing.xcconfig;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				STRIP_INSTALLED_PRODUCT = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7D1000000000000000000027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = VideoLoader;
+				CODE_SIGN_ENTITLEMENTS = Mac/Support/Mac.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Mac/Support/Mac-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Video Loader";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mac";
+				PRODUCT_MODULE_NAME = VideoLoader;
+				PRODUCT_NAME = "Video Loader";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+		7D1000000000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = VideoLoader;
+				CODE_SIGN_ENTITLEMENTS = Mac/Support/Mac.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Mac/Support/Mac-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Video Loader";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mac";
+				PRODUCT_MODULE_NAME = VideoLoader;
+				PRODUCT_NAME = "Video Loader";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		7D1000000000000000000043 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INSTALL_PATH = "";
+				PRODUCT_NAME = Web;
+				SKIP_INSTALL = NO;
+			};
+			name = Debug;
+		};
+		7D1000000000000000000044 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INSTALL_PATH = "";
+				PRODUCT_NAME = Web;
+				SKIP_INSTALL = NO;
+			};
+			name = Release;
+		};
+		7D1000000000000000000057 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Mac/Support/MacTests-Info.plist";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mactests";
+				PRODUCT_NAME = MacTests;
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+		7D1000000000000000000058 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Mac/Support/MacTests-Info.plist";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mactests";
+				PRODUCT_NAME = MacTests;
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		7D1000000000000000000073 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		7D1000000000000000000074 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		7D10000000000000000000A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = VideoLoader;
+				CODE_SIGN_ENTITLEMENTS = "iOS/Support/iOS.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "iOS/Support/iOS-Info.plist";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios";
+				PRODUCT_MODULE_NAME = VideoLoaderiOS;
+				PRODUCT_NAME = "Video Loader";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7D10000000000000000000A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = VideoLoader;
+				CODE_SIGN_ENTITLEMENTS = "iOS/Support/iOS.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "iOS/Support/iOS-Info.plist";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios";
+				PRODUCT_MODULE_NAME = VideoLoaderiOS;
+				PRODUCT_NAME = "Video Loader";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7D10000000000000000000B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = iOS/Support/iOS-Share.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "iOS/Support/iOS-Share-Info.plist";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios.share";
+				PRODUCT_NAME = ShareExtension;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7D10000000000000000000B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = iOS/Support/iOS-Share.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "iOS/Support/iOS-Share-Info.plist";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios.share";
+				PRODUCT_NAME = ShareExtension;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7D1000000000000000000004 /* Build configuration list for PBXProject "Video Loader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1000000000000000000005 /* Debug */,
+				7D1000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D1000000000000000000026 /* Build configuration list for PBXNativeTarget "Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1000000000000000000027 /* Debug */,
+				7D1000000000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D1000000000000000000042 /* Build configuration list for PBXAggregateTarget "Web" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1000000000000000000043 /* Debug */,
+				7D1000000000000000000044 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D1000000000000000000056 /* Build configuration list for PBXNativeTarget "Mac Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1000000000000000000057 /* Debug */,
+				7D1000000000000000000058 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D1000000000000000000072 /* Build configuration list for PBXAggregateTarget "Generate Build Number" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1000000000000000000073 /* Debug */,
+				7D1000000000000000000074 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D10000000000000000000A6 /* Build configuration list for PBXNativeTarget "iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D10000000000000000000A7 /* Debug */,
+				7D10000000000000000000A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D10000000000000000000B6 /* Build configuration list for PBXNativeTarget "iOS Share" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D10000000000000000000B7 /* Debug */,
+				7D10000000000000000000B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7D1000000000000000000200 /* XCLocalSwiftPackageReference "Packages/VideoLoaderKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/VideoLoaderKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7D1000000000000000000201 /* VideoLoaderKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VideoLoaderKit;
+		};
+		7D1000000000000000000202 /* VideoLoaderKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VideoLoaderKit;
+		};
+		7D1000000000000000000203 /* VideoLoaderKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VideoLoaderKit;
+		};
+		7D1000000000000000000204 /* VideoLoaderKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VideoLoaderKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7D1000000000000000000001 /* Project object */;
+}

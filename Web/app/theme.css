@@ -1,0 +1,2 @@
+/* Video Loader – background of the web app. build.sh replaces this file in the package with the value of
+   web.backgroundImage from Config.json (e.g. :root { --bg-image: url("/app/background.jpg"); }). Empty: no background. */

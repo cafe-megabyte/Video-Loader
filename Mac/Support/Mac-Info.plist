@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>de</string>
+	<key>CFBundleDisplayName</key>
+	<string>Video Loader</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>BUILD_NUMBER_VALUE</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Video Loader contributors · MIT-Lizenz</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Video Loader verbindet sich im lokalen Netz mit anderen Macs, auf denen Video Loader läuft.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_videoloader._tcp</string>
+		<string>_videoload-pair._tcp</string>
+	</array>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Video Loader setzt die Video-URL als Finder-Kommentar an der heruntergeladenen Datei.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Video Loader speichert Downloads im gewählten Ordner auf dem Schreibtisch.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Video Loader zeigt Downloads eines anderen Macs über dessen Freigabe im Finder.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>VideoLoaderIDPrefix</key>
+	<string>$(BUNDLE_ID_PREFIX)</string>
+</dict>
+</plist>

@@ -1,0 +1,109 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.20392,0.38039,0.94902,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Play",
+      "layers": [
+        {
+          "name": "Triangle",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "Triangle.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "Triangle (dark).svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "Triangle (tinted).svg"
+            }
+          ]
+        },
+        {
+          "name": "Sphere",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "Sphere.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "Sphere (dark).svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "Sphere (tinted).svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Tray",
+      "layers": [
+        {
+          "name": "Tray",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "Tray.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "Tray (dark).svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "Tray (tinted).svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Background",
+      "layers": [
+        {
+          "name": "Background",
+          "glass": false,
+          "image-name-specializations": [
+            {
+              "value": "Background.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "Background (dark).svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "Transparent.svg"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

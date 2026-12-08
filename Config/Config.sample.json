@@ -1,0 +1,58 @@
+{
+  "shared": {
+    "baseURL": "https://videoloader.example.com",
+    "longPollSeconds": 20
+  },
+  "mac": {
+    "toolUpdateCheckHours": 24
+  },
+  "ios": {},
+  "web": {
+    "docRoot": "/path/to/videoloader-public",
+    "dataPath": "/path/to/videoloader-data",
+    "adminPasswordHash": "PLACEHOLDER – output of: swift Web/tools/hash-password.swift",
+    "agentOfflineAfterSeconds": 30,
+    "deviceCodeMinutes": 5,
+    "probePickupSeconds": 30,
+    "probeResultSeconds": 180,
+    "loginMaxAttempts": 5,
+    "loginBackoffSeconds": 60,
+    "loginBackoffMaxSeconds": 3600,
+    "webSessionDays": 30,
+    "webLoginSeconds": 120,
+    "magicLinkHours": 24,
+    "backgroundImage": "/app/background.jpg",
+    "errorPages": {
+      "path": "/path/to/shared-errors",
+      "page": "out-of-service"
+    },
+    "apns": {
+      "teamID": "PLACEHOLDER",
+      "keyID": "PLACEHOLDER",
+      "topic": "com.example.videoloader.ios",
+      "keyFile": "AuthKey_PLACEHOLDER.p8"
+    },
+    "phpIni": {
+      "memory_limit": "128M",
+      "cgi.fix_pathinfo": "0",
+      "max_execution_time": "60",
+      "post_max_size": "16M",
+      "opcache.enable": "1",
+      "opcache.enable_cli": "0",
+      "opcache.memory_consumption": "64",
+      "opcache.interned_strings_buffer": "8",
+      "opcache.max_accelerated_files": "10000",
+      "opcache.save_comments": "1",
+      "opcache.revalidate_freq": "180",
+      "opcache.fast_shutdown": "0",
+      "opcache.revalidate_path": "0",
+      "opcache.validate_timestamps": "1",
+      "opcache.max_file_size": "0",
+      "opcache.file_cache": "/path/to/.opcache",
+      "opcache.file_cache_only": "0"
+    }
+  },
+  "test": {
+    "php": "/opt/homebrew/bin/php"
+  }
+}
