@@ -6,7 +6,8 @@ Config/*.p8
 xcuserdata/
 *.xcuserstate
 DerivedData/
-build/
+/build/
+.build/
 
 .DS_Store
 
