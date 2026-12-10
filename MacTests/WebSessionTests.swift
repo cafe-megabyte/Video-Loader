@@ -198,6 +198,46 @@ struct WebSessionTests {
         #expect(try await friend.call("GET", "api/web/me").status == 401)
     }
 
+    @Test("iPhone and Server-Mac: session list, magic links, ending sessions, Abmelden")
+    func appSessions() async throws {
+        let (agent, phone) = try await setUp()
+        let browser = Browser(base: server.baseURL)
+        _ = try await qrLogin(browser, phone: phone)
+
+        // The iPhone sees the same list as the web app, itself marked as the current device.
+        var list = try await phone.sessions()
+        #expect(list.sessions.count == 2)
+        let me = try #require(list.sessions.first { $0.current })
+        #expect(!me.isBrowser && me.name == "iPhone von Test")
+        let web = try #require(list.sessions.first { $0.isBrowser })
+        #expect(web.approvedBy == "iPhone von Test")
+        #expect(web.originText == "Browser · per QR-Code bestätigt von iPhone von Test")
+
+        // Magic link from the iPhone; the Server-Mac sees and withdraws it.
+        let link = try await phone.createMagicLink()
+        #expect(link.url.absoluteString.contains("/#magic="))
+        #expect(try await phone.sessions().links.map(\.id) == [link.id])
+        var mac = try await agent.sessions()
+        #expect(mac.links.map(\.id) == [link.id])
+        #expect(mac.links.first?.createdBy == "iPhone von Test")
+        #expect(mac.devices.first { $0.isBrowser }?.approvedBy == "iPhone von Test")
+        try await agent.revoke(magicLinkID: link.id)
+        #expect(try await agent.sessions().links.isEmpty)
+        #expect(try await phone.sessions().links.isEmpty)
+
+        // The iPhone ends the browser's session …
+        try await phone.revoke(sessionID: web.id)
+        #expect(try await browser.call("GET", "api/web/me").error == "device_revoked")
+        list = try await phone.sessions()
+        #expect(list.sessions.map(\.id) == [me.id])
+
+        // … and signs itself out.
+        try await phone.logout()
+        await #expect(throws: RelayClient.RelayError.deviceRevoked) { _ = try await phone.sessions() }
+        mac = try await agent.sessions()
+        #expect(mac.devices.isEmpty)
+    }
+
     @Test("An ended browser learns it at once, not only after the long poll")
     func revokeEndsLongPoll() async throws {
         let (_, phone) = try await setUp()

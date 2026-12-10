@@ -144,5 +144,6 @@ function diag_page(): void
         . "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Video Loader – Diagnose</title></head><body>"
         . "<h1>Video Loader – Diagnose</h1><p>Build $build. $summary</p><table>\n$rows</table>"
         . '<p>Hinweis: Die Kommandozeile (php install.php) kann ein anderes PHP mit anderen Einstellungen nutzen als der Webserver; maßgeblich ist diese Seite.</p>'
+        . '<p>© 2026 Café MegaByte · MIT-Lizenz</p>'
         . '</body></html>';
 }

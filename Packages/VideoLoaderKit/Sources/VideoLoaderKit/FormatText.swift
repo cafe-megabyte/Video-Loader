@@ -4,6 +4,15 @@ import Foundation
 public enum FormatText {
     static let german = Locale(identifier: "de_DE")
 
+    /// "gerade eben", "vor 5 Min.", "vor 3 Std.", otherwise date and time – as in the web app's session list.
+    public static func relative(_ date: Date, now: Date = .now) -> String {
+        let s = Int(now.timeIntervalSince(date).rounded())
+        if s < 60 { return "gerade eben" }
+        if s < 3600 { return "vor \(s / 60) Min." }
+        if s < 86400 { return "vor \(s / 3600) Std." }
+        return date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(german))
+    }
+
     public static func videoLabel(_ f: Format) -> String {
         var parts: [String] = []
         if let w = f.width, let h = f.height { parts.append("\(w)×\(h)") } else if let h = f.height { parts.append("\(h)p") }

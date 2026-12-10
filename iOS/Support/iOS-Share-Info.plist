@@ -20,6 +20,8 @@
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Café MegaByte · MIT-Lizenz</string>
 	<key>CFBundleVersion</key>
 	<string>BUILD_NUMBER_VALUE</string>
 	<key>NSAppTransportSecurity</key>

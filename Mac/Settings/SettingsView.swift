@@ -32,6 +32,7 @@ struct GeneralSettings: View {
             Text("Mindestens eines der beiden Symbole bleibt sichtbar.").font(.caption).foregroundStyle(.secondary)
             Toggle("Bei Anmeldung starten", isOn: Binding(get: { model.launchAtLogin }, set: { model.launchAtLogin = $0 }))
             LabeledContent("Version", value: AppInfo.versionString)
+            Text(AppCopyright.text).font(.caption).foregroundStyle(.secondary)
         }
         .formStyle(.grouped)
     }
@@ -188,6 +189,8 @@ struct ServerSettings: View {
     @Environment(AppModel.self) private var model
     @State private var showPair = false
     @State private var showAddDevice = false
+    @State private var confirmEnd: AgentAPI.Device?
+    @State private var confirmRevoke: AgentAPI.MagicLink?
 
     var body: some View {
         let relay = model.relay
@@ -218,15 +221,16 @@ struct ServerSettings: View {
                             Image(systemName: d.isBrowser ? "globe" : "iphone")
                                 .foregroundStyle(.secondary)
                                 .frame(width: 20)
-                            VStack(alignment: .leading) {
+                            VStack(alignment: .leading, spacing: 2) {
                                 Text(d.name)
-                                Text(d.originText + " · seit \(d.createdAt.formatted(date: .abbreviated, time: .omitted))"
-                                     + (d.lastSeen.map { " · zuletzt gesehen \($0.formatted(date: .abbreviated, time: .shortened))" } ?? "")
+                                Text(d.originText).font(.caption).foregroundStyle(.secondary)
+                                Text("zuletzt aktiv \(FormatText.relative(d.lastSeen ?? d.createdAt))"
+                                     + " · seit \(d.createdAt.formatted(date: .abbreviated, time: .omitted))"
                                      + (d.ip.map { " · \($0)" } ?? ""))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
-                            Button(d.isBrowser ? "Abmelden" : "Entfernen") { Task { await relay.revoke(d) } }
+                            Button("Beenden") { confirmEnd = d }
                         }
                     }
                     HStack {
@@ -236,9 +240,32 @@ struct ServerSettings: View {
                         Link("Web-App öffnen", destination: baseURL)
                     }
                 } header: {
-                    Text("iPhones und Browser")
+                    Text("Sitzungen")
                 } footer: {
                     Text("Browser melden sich in der Web-App an: per QR-Code, den ein eingerichtetes iPhone bestätigt, oder per Magic-Link.")
+                }
+                if !relay.magicLinks.isEmpty {
+                    Section {
+                        ForEach(relay.magicLinks) { l in
+                            HStack {
+                                Image(systemName: "link").foregroundStyle(.secondary).frame(width: 20)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Offener Magic-Link")
+                                    Text("erstellt \(l.created.formatted(date: .abbreviated, time: .shortened))"
+                                         + (l.createdBy.map { " von \($0)" } ?? ""))
+                                        .font(.caption).foregroundStyle(.secondary)
+                                    Text("gültig bis \(l.expiresAt.formatted(date: .abbreviated, time: .shortened))")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Button("Widerrufen") { confirmRevoke = l }
+                            }
+                        }
+                    } header: {
+                        Text("Magic-Links")
+                    } footer: {
+                        Text("Magic-Links werden auf einem iPhone oder in der Web-App unter „Sitzungen“ erzeugt.")
+                    }
                 }
             }
         }
@@ -246,6 +273,20 @@ struct ServerSettings: View {
         .sheet(isPresented: $showPair) { ServerPairSheet().environment(model) }
         .sheet(isPresented: $showAddDevice) { AddDeviceSheet().environment(model) }
         .task { await relay.refreshDevices() }
+        .confirmationDialog("„\(confirmEnd?.name ?? "")“ beenden?",
+                            isPresented: Binding(get: { confirmEnd != nil }, set: { if !$0 { confirmEnd = nil } }),
+                            presenting: confirmEnd) { d in
+            Button("Beenden", role: .destructive) { Task { await relay.revoke(d) } }
+        } message: { d in
+            Text(d.isBrowser ? "Dieser Browser muss sich danach neu anmelden." : "Das iPhone braucht danach einen neuen Code von diesem Mac.")
+        }
+        .confirmationDialog("Magic-Link widerrufen?",
+                            isPresented: Binding(get: { confirmRevoke != nil }, set: { if !$0 { confirmRevoke = nil } }),
+                            presenting: confirmRevoke) { l in
+            Button("Widerrufen", role: .destructive) { Task { await relay.revoke(l) } }
+        } message: { _ in
+            Text("Der Link funktioniert danach nicht mehr.")
+        }
     }
 }
 

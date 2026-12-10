@@ -138,6 +138,8 @@ TEST_RUNNER_VIDEOLOADER_LIVE_TESTS=1 xcodebuild -project "Video Loader.xcodeproj
 
 ## License
 
+© 2026 Café MegaByte · MIT-Lizenz
+
 Video Loader is released under the [MIT License](LICENSE).
 
 The Mac app contains ffmpeg and ffprobe (GNU LGPL 2.1 or later, built without GPL parts and without external libraries) and QuickJS-ng (MIT), both built from the unchanged source archives in [Vendor/](Vendor/README.md). Their license texts are shown in the app under Video Loader › Lizenzen … . yt-dlp is not part of the app or of this repository: the app downloads the official release on first launch.

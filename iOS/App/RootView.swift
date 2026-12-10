@@ -267,11 +267,18 @@ struct PhoneSettingsView: View {
                 Section("Server") {
                     LabeledContent("Adresse", value: DeviceStore.baseURL.host() ?? DeviceStore.baseURL.absoluteString)
                     LabeledContent("Server-Mac", value: model.agent?.name ?? "–")
-                    Button("Neu einrichten", role: .destructive) { confirmReset = true }
+                    NavigationLink {
+                        SessionsView()
+                    } label: {
+                        Label("Sitzungen", systemImage: "person.2")
+                    }
+                    Button("Abmelden", role: .destructive) { confirmReset = true }
                 }
                 Section {
                     LabeledContent("Version", value: (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")
                                    + " (" + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?") + ")")
+                } footer: {
+                    Text(AppCopyright.text)
                 }
             }
             .navigationTitle("Einstellungen")
@@ -283,11 +290,11 @@ struct PhoneSettingsView: View {
                     }
                 }
             }
-            .confirmationDialog("Dieses iPhone vom Server trennen? Danach braucht es einen neuen Code vom Server-Mac.",
+            .confirmationDialog("Abmelden? Die Sitzung dieses iPhones wird beendet; danach braucht es einen neuen Code vom Server-Mac.",
                                 isPresented: $confirmReset, titleVisibility: .visible) {
-                Button("Trennen", role: .destructive) {
-                    model.reset()
+                Button("Abmelden", role: .destructive) {
                     dismiss()
+                    Task { await model.logout() }
                 }
             }
         }

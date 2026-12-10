@@ -107,6 +107,14 @@ final class PhoneModel {
         version = -1
     }
 
+    /// Abmelden: ends this iPhone's session on the server, then forgets the token. Without a connection it is
+    /// forgotten here anyway; the session then stays in the list until it is ended elsewhere.
+    func logout() async {
+        stop()
+        try? await DeviceStore.client.logout()
+        reset()
+    }
+
     func rename(_ name: String) {
         DeviceStore.deviceName = name
         Task { try? await DeviceStore.client.rename(name) }

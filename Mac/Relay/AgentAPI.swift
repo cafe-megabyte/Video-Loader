@@ -166,30 +166,57 @@ nonisolated struct AgentAPI: Sendable {
         /// How it got in: "code" (6 digits), "qr" (approved in the app), "magic" (magic link).
         var via: String = "code"
         var ip: String?
+        /// Name of the device that approved the QR login or created the magic link.
+        var approvedBy: String?
 
         var isBrowser: Bool { kind == "web" }
 
-        /// "Browser · per QR-Code" etc. for the device list.
+        /// "Browser · per QR-Code bestätigt von …" etc. – the same wording as the web app's session list.
         var originText: String {
+            let by = approvedBy.map { " von \($0)" } ?? ""
             switch (kind, via) {
-            case ("web", "qr"): return "Browser · per QR-Code bestätigt"
-            case ("web", "magic"): return "Browser · per Magic-Link"
+            case ("web", "qr"): return "Browser · per QR-Code bestätigt\(by)"
+            case ("web", "magic"): return "Browser · per Magic-Link\(by)"
             case ("web", _): return "Browser"
             default: return "iPhone · eingerichtet per Code"
             }
         }
     }
 
+    /// An open (unused, not expired) magic link of the web app.
+    struct MagicLink: Identifiable, Hashable, Sendable {
+        var id: String
+        var created: Date
+        var expiresAt: Date
+        var createdBy: String?
+    }
+
     func devices() async throws -> [Device] {
+        try await sessions().devices
+    }
+
+    /// Active iPhones and browsers plus the open magic links (an older relay sends no links).
+    func sessions() async throws -> (devices: [Device], links: [MagicLink]) {
         let r = try await json("GET", "api/agent/devices")
-        return ((r["devices"] as? [[String: Any]]) ?? []).compactMap { d in
+        func date(_ v: Any?) -> Date? { (v as? Double).map { Date(timeIntervalSince1970: $0 / 1000) } }
+        let devices: [Device] = ((r["devices"] as? [[String: Any]]) ?? []).compactMap { d in
             guard let id = d["id"] as? String else { return nil }
             return Device(id: id, name: d["name"] as? String ?? "iPhone",
-                          createdAt: Date(timeIntervalSince1970: (d["createdAt"] as? Double ?? 0) / 1000),
-                          lastSeen: (d["lastSeen"] as? Double).map { Date(timeIntervalSince1970: $0 / 1000) },
+                          createdAt: date(d["createdAt"]) ?? Date(timeIntervalSince1970: 0),
+                          lastSeen: date(d["lastSeen"]),
                           apnsToken: d["apnsToken"] as? String, apnsEnv: d["apnsEnv"] as? String,
-                          kind: d["kind"] as? String ?? "app", via: d["via"] as? String ?? "code", ip: d["ip"] as? String)
+                          kind: d["kind"] as? String ?? "app", via: d["via"] as? String ?? "code", ip: d["ip"] as? String,
+                          approvedBy: d["approvedBy"] as? String)
         }
+        let links: [MagicLink] = ((r["links"] as? [[String: Any]]) ?? []).compactMap { l in
+            guard let id = l["id"] as? String, let created = date(l["created"]), let expires = date(l["expiresAt"]) else { return nil }
+            return MagicLink(id: id, created: created, expiresAt: expires, createdBy: l["createdBy"] as? String)
+        }
+        return (devices, links)
+    }
+
+    func revoke(magicLinkID: String) async throws {
+        _ = try await json("POST", "api/agent/magic/\(magicLinkID)/revoke", [:])
     }
 
     func deviceCode() async throws -> (code: String, expires: Date) {

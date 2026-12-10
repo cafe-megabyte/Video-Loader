@@ -96,16 +96,38 @@ function api_device_rename(): never
 function api_agent_devices(): never
 {
     require_agent();
-    $rows = qall('SELECT * FROM devices WHERE revoked_ms IS NULL AND (expires_ms IS NULL OR expires_ms > ?) ORDER BY created_ms', [now_ms()]);
-    json_out(['devices' => array_map(fn ($d) => [
-        'id' => $d['id'], 'name' => $d['name'], 'createdAt' => (int) $d['created_ms'], 'lastSeen' => (int) $d['last_seen_ms'],
-        'apnsToken' => $d['apns_token'], 'apnsEnv' => $d['apns_env'], 'kind' => $d['kind'], 'via' => $d['via'], 'ip' => $d['ip'],
-    ], $rows)]);
+    $now = now_ms();
+    $rows = qall('SELECT * FROM devices WHERE revoked_ms IS NULL AND (expires_ms IS NULL OR expires_ms > ?) ORDER BY created_ms', [$now]);
+    $names = [];
+    foreach (qall('SELECT id, name FROM devices') as $r) {
+        $names[$r['id']] = $r['name'];
+    }
+    $links = qall('SELECT * FROM magic_links WHERE used_ms IS NULL AND revoked_ms IS NULL AND expires_ms > ? ORDER BY created_ms DESC', [$now]);
+    json_out([
+        'devices' => array_map(fn ($d) => [
+            'id' => $d['id'], 'name' => $d['name'], 'createdAt' => (int) $d['created_ms'], 'lastSeen' => (int) $d['last_seen_ms'],
+            'apnsToken' => $d['apns_token'], 'apnsEnv' => $d['apns_env'], 'kind' => $d['kind'], 'via' => $d['via'], 'ip' => $d['ip'],
+            'approvedBy' => $d['approved_by'] !== null ? ($names[$d['approved_by']] ?? null) : null,
+        ], $rows),
+        // Open magic links, as in the web app's session overview.
+        'links' => array_map(fn ($l) => [
+            'id' => $l['id'], 'created' => (int) $l['created_ms'], 'expiresAt' => (int) $l['expires_ms'],
+            'createdBy' => $names[$l['created_by']] ?? null,
+        ], $links),
+    ]);
 }
 
 function api_agent_device_revoke(string $id): never
 {
     require_agent();
     tx(fn () => q('UPDATE devices SET revoked_ms = ? WHERE id = ? AND revoked_ms IS NULL', [now_ms(), $id]));
+    json_out(['ok' => true]);
+}
+
+/** POST /api/agent/magic/<id>/revoke: the Server-Mac withdraws an open magic link. */
+function api_agent_magic_revoke(string $id): never
+{
+    require_agent();
+    tx(fn () => q('UPDATE magic_links SET revoked_ms = ? WHERE id = ? AND used_ms IS NULL AND revoked_ms IS NULL', [now_ms(), $id]));
     json_out(['ok' => true]);
 }

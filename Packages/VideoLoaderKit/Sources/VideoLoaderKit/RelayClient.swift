@@ -151,6 +151,86 @@ public struct RelayClient: Sendable {
         return code
     }
 
+    // MARK: Sessions (as in the web app's "Sitzungen")
+
+    /// An active device: an iPhone (kind "app") or a browser (kind "web").
+    public struct Session: Codable, Sendable, Identifiable, Equatable {
+        public var id: String
+        public var kind: String
+        public var name: String
+        /// "code" (6 digits), "qr" (approved in the app) or "magic" (magic link).
+        public var via: String
+        public var ip: String?
+        public var created: Date
+        public var lastSeen: Date
+        public var approvedBy: String?
+        /// This device itself.
+        public var current: Bool
+
+        public var isBrowser: Bool { kind == "web" }
+
+        /// "Browser · per QR-Code bestätigt von …" – the same wording as the web app.
+        public var originText: String {
+            let by = approvedBy.map { " von \($0)" } ?? ""
+            switch via {
+            case "qr": return "Browser · per QR-Code bestätigt\(by)"
+            case "magic": return "Browser · per Magic-Link\(by)"
+            default: return isBrowser ? "Browser" : "App · eingerichtet per Code"
+            }
+        }
+    }
+
+    /// An open (unused, not expired) magic link.
+    public struct MagicLink: Codable, Sendable, Identifiable, Equatable {
+        public var id: String
+        public var created: Date
+        public var expiresAt: Date
+        public var createdBy: String?
+    }
+
+    public struct Sessions: Codable, Sendable, Equatable {
+        public var sessions: [Session]
+        public var links: [MagicLink]
+    }
+
+    /// A newly created magic link; the URL is only available now.
+    public struct NewMagicLink: Codable, Sendable, Equatable {
+        public var id: String
+        public var url: URL
+        public var expiresAt: Date
+    }
+
+    public func sessions() async throws -> Sessions {
+        try WireProtocol.makeDecoder().decode(Sessions.self, from: try await request("GET", "api/web/sessions"))
+    }
+
+    /// Ends a session (iPhone or browser). Ending one's own means signing out.
+    public func revoke(sessionID: String) async throws {
+        _ = try await request("POST", "api/devices/\(try Self.hexID(sessionID))/revoke", body: Data("{}".utf8))
+    }
+
+    /// Ends this device's own session on the server (Abmelden).
+    public func logout() async throws {
+        let data = try await request("GET", "api/web/me")
+        guard let id = ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any])?["id"] as? String else {
+            throw RelayError.server(200, "no_id")
+        }
+        try await revoke(sessionID: id)
+    }
+
+    public func createMagicLink() async throws -> NewMagicLink {
+        try WireProtocol.makeDecoder().decode(NewMagicLink.self, from: try await request("POST", "api/web/magic", body: Data("{}".utf8)))
+    }
+
+    public func revokeMagicLink(id: String) async throws {
+        _ = try await request("POST", "api/web/magic/\(try Self.hexID(id))/revoke", body: Data("{}".utf8))
+    }
+
+    static func hexID(_ id: String) throws -> String {
+        guard id.count == 32, id.allSatisfy(\.isHexDigit) else { throw RelayError.server(400, "bad_id") }
+        return id.lowercased()
+    }
+
     // MARK: Probe
 
     /// Relay → Server-Mac → yt-dlp -J → reduced ProbeResult back. Polls until the result is there.

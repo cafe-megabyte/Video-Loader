@@ -46,6 +46,7 @@ function dispatch(string $method, string $path): void
         ['GET', '#^/api/agent/devices$#', fn () => api_agent_devices()],
         ['POST', '#^/api/agent/device-codes$#', fn () => api_agent_device_code()],
         ['POST', '#^/api/agent/devices/([0-9a-f]{32})/revoke$#', fn ($m) => api_agent_device_revoke($m[1])],
+        ['POST', '#^/api/agent/magic/([0-9a-f]{32})/revoke$#', fn ($m) => api_agent_magic_revoke($m[1])],
         ['POST', '#^/api/agent/unpair$#', fn () => api_agent_unpair()],
     ];
     $allowed = [];

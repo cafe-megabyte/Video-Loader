@@ -568,7 +568,7 @@ The relay's start page `https://<baseURL>/` is a web app (PWA; installing is opt
 
 ## Licenses
 
-- Video Loader is MIT-licensed (`LICENSE`, copyright "Video Loader contributors"); the Mac app's copyright line says the same.
+- Video Loader is MIT-licensed (`LICENSE`, copyright "Café MegaByte"). Everywhere the apps show a copyright line (Mac and iOS Info.plists, the settings of both apps, the web app's footer) it reads "© 2026 Café MegaByte · MIT-Lizenz" (`AppCopyright` in VideoLoaderKit).
 - The Mac app bundles ffmpeg/ffprobe (LGPL 2.1+, built without GPL parts and external libraries) and QuickJS-ng (MIT). `Vendor/Build/licenses.sh` (part of the "Build Helpers and Licenses" phase) copies their license texts straight from the original archives, plus the project's `LICENSE`, into `Contents/Resources/Licenses/`. The app shows them in a window opened from the app menu, "Video Loader › Lizenzen …", together with a note that yt-dlp is downloaded at runtime and not distributed with the app.
 - The source code required by the LGPL is the unchanged archive in `Vendor/ffmpeg/` with the build scripts, in every tagged release of the repository, and the same archive at ffmpeg.org.
 

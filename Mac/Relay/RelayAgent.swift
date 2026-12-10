@@ -16,6 +16,7 @@ final class RelayAgent {
     private(set) var online = false
     private(set) var lastError: String?
     private(set) var devices: [AgentAPI.Device] = []
+    private(set) var magicLinks: [AgentAPI.MagicLink] = []
     /// Code + QR for "iPhone hinzufügen…".
     private(set) var deviceCode: (code: String, expires: Date)?
 
@@ -89,6 +90,7 @@ final class RelayAgent {
         keychain.remove(Self.apnsAccount)
         settings.set(date: nil, "relay.pairedAt")
         devices = []
+        magicLinks = []
         deviceCode = nil
         online = false
     }
@@ -216,7 +218,9 @@ final class RelayAgent {
     func refreshDevices() async {
         guard isPaired, baseURL != nil else { return }
         do {
-            devices = try await api.devices()
+            let r = try await api.sessions()
+            devices = r.devices.sorted { ($0.lastSeen ?? $0.createdAt) > ($1.lastSeen ?? $1.createdAt) }
+            magicLinks = r.links
         } catch let e as AgentAPI.APIError {
             handleReplaced(e)
             lastError = e.localizedDescription
@@ -233,6 +237,15 @@ final class RelayAgent {
     }
 
     func clearDeviceCode() { deviceCode = nil }
+
+    func revoke(_ link: AgentAPI.MagicLink) async {
+        do {
+            try await api.revoke(magicLinkID: link.id)
+            await refreshDevices()
+        } catch {
+            lastError = error.localizedDescription
+        }
+    }
 
     func revoke(_ device: AgentAPI.Device) async {
         do {
