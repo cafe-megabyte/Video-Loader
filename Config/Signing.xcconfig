@@ -10,3 +10,6 @@ DEVELOPMENT_TEAM = 7V6H28ZHKW
 BUNDLE_ID_PREFIX = de.cafe-megabyte
 
 #include? "Signing.local.xcconfig"
+
+// MARKETING_VERSION and the build number
+#include "Version.xcconfig"

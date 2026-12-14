@@ -14,21 +14,9 @@
 				7D1000000000000000000041 /* Build Web Package */,
 			);
 			dependencies = (
-				7D1000000000000000000102 /* PBXTargetDependency */,
 			);
 			name = Web;
 			productName = Web;
-		};
-		7D1000000000000000000070 /* Generate Build Number */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = 7D1000000000000000000072 /* Build configuration list for PBXAggregateTarget "Generate Build Number" */;
-			buildPhases = (
-				7D1000000000000000000071 /* Generate Build Number */,
-			);
-			dependencies = (
-			);
-			name = "Generate Build Number";
-			productName = "Generate Build Number";
 		};
 /* End PBXAggregateTarget section */
 
@@ -41,41 +29,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		7D1000000000000000000101 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7D1000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7D1000000000000000000070;
-			remoteInfo = "Generate Build Number";
-		};
-		7D1000000000000000000103 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7D1000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7D1000000000000000000070;
-			remoteInfo = "Generate Build Number";
-		};
-		7D1000000000000000000105 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7D1000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7D1000000000000000000070;
-			remoteInfo = "Generate Build Number";
-		};
-		7D1000000000000000000107 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7D1000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7D1000000000000000000070;
-			remoteInfo = "Generate Build Number";
-		};
-		7D1000000000000000000109 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7D1000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7D1000000000000000000070;
-			remoteInfo = "Generate Build Number";
-		};
 		7D100000000000000000010B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 7D1000000000000000000001 /* Project object */;
@@ -106,6 +59,8 @@
 		7D1000000000000000000014 /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D10000000000000000000F0 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		7D10000000000000000000F1 /* Docs/Plan.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Docs/Plan.md; sourceTree = "<group>"; };
+		7D10000000000000000000F2 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Version.xcconfig; path = Config/Version.xcconfig; sourceTree = "<group>"; };
+		7D10000000000000000000F3 /* BuildNumber.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = BuildNumber.xcconfig; path = Config/BuildNumber.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -199,6 +154,11 @@
 			path = Design;
 			sourceTree = "<group>";
 		};
+		7D1000000000000000000314 /* Scripts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Scripts;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -240,9 +200,12 @@
 		7D1000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
+				7D10000000000000000000F2 /* Version.xcconfig */,
+				7D10000000000000000000F3 /* BuildNumber.xcconfig */,
 				7D10000000000000000000F0 /* README.md */,
 				7D10000000000000000000F1 /* Docs/Plan.md */,
 				7D100000000000000000030C /* Config */,
+				7D1000000000000000000314 /* Scripts */,
 				7D1000000000000000000312 /* Icon */,
 				7D1000000000000000000313 /* Design */,
 				7D1000000000000000000310 /* Mac */,
@@ -307,7 +270,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				7D1000000000000000000104 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				7D1000000000000000000300 /* Mac/Tools */,
@@ -338,7 +300,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				7D1000000000000000000106 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				7D1000000000000000000300 /* Mac/Tools */,
@@ -368,7 +329,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				7D1000000000000000000108 /* PBXTargetDependency */,
 				7D100000000000000000010C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -396,7 +356,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				7D100000000000000000010A /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				7D1000000000000000000309 /* iOS/ShareExtension */,
@@ -429,9 +388,6 @@
 					7D1000000000000000000050 = {
 						CreatedOnToolsVersion = 27.2;
 					};
-					7D1000000000000000000070 = {
-						CreatedOnToolsVersion = 27.2;
-					};
 					7D10000000000000000000A0 = {
 						CreatedOnToolsVersion = 27.2;
 					};
@@ -462,7 +418,6 @@
 				7D10000000000000000000A0 /* iOS */,
 				7D10000000000000000000B0 /* iOS Share */,
 				7D1000000000000000000040 /* Web */,
-				7D1000000000000000000070 /* Generate Build Number */,
 			);
 		};
 /* End PBXProject section */
@@ -562,27 +517,6 @@
 			shellScript = "exec /bin/zsh \"$SRCROOT/Web/build.sh\" web\n";
 			showEnvVarsInLog = 0;
 		};
-		7D1000000000000000000071 /* Generate Build Number */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Generate Build Number";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(PROJECT_TEMP_DIR)/BuildNumber.c",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "mkdir -p \"${PROJECT_TEMP_DIR}\"\nprintf '#define BUILD_NUMBER_VALUE %s\\n' \"$(date '+%Y%m%d.%H%M%S')\" > \"${PROJECT_TEMP_DIR}/BuildNumber.c\"\n";
-			showEnvVarsInLog = 0;
-		};
 		7D10000000000000000000A4 /* Embed Configuration */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -663,31 +597,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		7D1000000000000000000102 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7D1000000000000000000070 /* Generate Build Number */;
-			targetProxy = 7D1000000000000000000101 /* PBXContainerItemProxy */;
-		};
-		7D1000000000000000000104 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7D1000000000000000000070 /* Generate Build Number */;
-			targetProxy = 7D1000000000000000000103 /* PBXContainerItemProxy */;
-		};
-		7D1000000000000000000106 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7D1000000000000000000070 /* Generate Build Number */;
-			targetProxy = 7D1000000000000000000105 /* PBXContainerItemProxy */;
-		};
-		7D1000000000000000000108 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7D1000000000000000000070 /* Generate Build Number */;
-			targetProxy = 7D1000000000000000000107 /* PBXContainerItemProxy */;
-		};
-		7D100000000000000000010A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7D1000000000000000000070 /* Generate Build Number */;
-			targetProxy = 7D1000000000000000000109 /* PBXContainerItemProxy */;
-		};
 		7D100000000000000000010C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 7D10000000000000000000B0 /* iOS Share */;
@@ -798,17 +707,14 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Mac/Support/Mac-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Loader";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mac";
 				PRODUCT_MODULE_NAME = VideoLoader;
@@ -832,17 +738,14 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Mac/Support/Mac-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Loader";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mac";
 				PRODUCT_MODULE_NAME = VideoLoader;
@@ -884,11 +787,8 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Mac/Support/MacTests-Info.plist";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mactests";
 				PRODUCT_NAME = MacTests;
 				SDKROOT = macosx;
@@ -905,34 +805,13 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Mac/Support/MacTests-Info.plist";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.mactests";
 				PRODUCT_NAME = MacTests;
 				SDKROOT = macosx;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-			};
-			name = Release;
-		};
-		7D1000000000000000000073 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				DEAD_CODE_STRIPPING = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		7D1000000000000000000074 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				DEAD_CODE_STRIPPING = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
 		};
@@ -944,15 +823,12 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS/Support/iOS-Info.plist";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios";
 				PRODUCT_MODULE_NAME = VideoLoaderiOS;
 				PRODUCT_NAME = "Video Loader";
@@ -973,15 +849,12 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS/Support/iOS-Info.plist";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios";
 				PRODUCT_MODULE_NAME = VideoLoaderiOS;
 				PRODUCT_NAME = "Video Loader";
@@ -1002,16 +875,13 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS/Support/iOS-Share-Info.plist";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios.share";
 				PRODUCT_NAME = ShareExtension;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1032,16 +902,13 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS/Support/iOS-Share-Info.plist";
-				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
-				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).videoloader.ios.share";
 				PRODUCT_NAME = ShareExtension;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1089,15 +956,6 @@
 			buildConfigurations = (
 				7D1000000000000000000057 /* Debug */,
 				7D1000000000000000000058 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		7D1000000000000000000072 /* Build configuration list for PBXAggregateTarget "Generate Build Number" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				7D1000000000000000000073 /* Debug */,
-				7D1000000000000000000074 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

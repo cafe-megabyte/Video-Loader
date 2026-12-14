@@ -27,14 +27,10 @@ jsrun() {
   /usr/bin/osascript -l JavaScript "$BUILDCONFIG" "$@"
 }
 
-# BUILD_NUMBER (yyyyMMdd.HHmmss): the value "Generate Build Number" put into the Info.plists of all targets.
+# BUILD_NUMBER (yyyyMMdd.HHmmss): CURRENT_PROJECT_VERSION, the build number of all targets (Config/Version.xcconfig).
 # Outside Xcode (tests) a fresh timestamp in the same format.
 build_number() {
-  local header="${PROJECT_TEMP_DIR:-}/BuildNumber.c"
-  BUILD_NUMBER=""
-  if [[ -n "${PROJECT_TEMP_DIR:-}" && -r "$header" ]]; then
-    BUILD_NUMBER=$(awk '/BUILD_NUMBER_VALUE/ { print $3 }' "$header")
-  fi
+  BUILD_NUMBER="${CURRENT_PROJECT_VERSION:-}"
   [[ "$BUILD_NUMBER" == <->.<-> ]] || BUILD_NUMBER=$(date '+%Y%m%d.%H%M%S')
 }
 

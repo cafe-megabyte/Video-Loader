@@ -13,3 +13,6 @@ DerivedData/
 
 # Personal signing overrides (see Config/Signing.xcconfig)
 Config/Signing.local.xcconfig
+
+# Build number, written before every build (see Config/Version.xcconfig)
+Config/BuildNumber.xcconfig

@@ -107,9 +107,9 @@ Several Macs can run unpaired apps at the same time, each a master locally. **On
 ## Project and build
 
 - A normal `Video Loader.xcodeproj`, maintained in Xcode (no XcodeGen).
-- **Targets:** `Mac`, `Mac Tests`, `iOS`, `iOS Share` (Share Extension), `Web` (aggregate target running `Web/build.sh web`) and `Generate Build Number`. **Schemes:** `Mac`, `iOS` (with the extension), `Web`.
+- **Targets:** `Mac`, `Mac Tests`, `iOS`, `iOS Share` (Share Extension) and `Web` (aggregate target running `Web/build.sh web`). **Schemes:** `Mac`, `iOS` (with the extension), `Web`.
 - Products and modules: `Video Loader.app` (module `VideoLoader`), `MacTests.xctest` (`MacTests`), `Video Loader.app` for iOS (`VideoLoaderiOS`), `ShareExtension.appex` (`ShareExtension`). The visible name is "Video Loader" everywhere, including the share menu.
-- Info.plists and entitlements are in `Mac/Support/` and `iOS/Support/`, named after their target.
+- Info.plists and entitlements are in `Mac/Support/` and `iOS/Support/`, named after their target. Xcode generates the standard keys (`GENERATE_INFOPLIST_FILE = YES`: identifiers, name, version, build number); the files contain only the other keys.
 - **Signing and identifiers:** `Config/Signing.xcconfig` is the project's base configuration with `DEVELOPMENT_TEAM` and `BUNDLE_ID_PREFIX`; it includes an optional `Config/Signing.local.xcconfig` (ignored by git) in which others set their own team and prefix. Everything follows from the prefix: Mac app `<prefix>.videoloader.mac`, iOS app `<prefix>.videoloader.ios`, Share Extension `<prefix>.videoloader.ios.share`, tests `<prefix>.videoloader.mactests`, App Group `group.<prefix>.videoloader`, iOS keychain group `$(AppIdentifierPrefix)<prefix>.videoloader.shared`, APNs topic = iOS bundle ID. The code reads the prefix from the Info.plist key `VideoLoaderIDPrefix` (Mac: keychain service `<prefix>.videoloader`, defaults suite of a second instance; iOS: App Group, keychain service and group). URL scheme `videoloader://`; Bonjour `_videoloader._tcp` and `_videoload-pair._tcp` (at most 15 characters).
 - Deployment target macOS 26 / iOS 26, Swift 6, SwiftUI.
 - **`Web/build.sh`** uses only system tools: zsh, `/usr/bin/openssl`, `osascript -l JavaScript` for JSON, `ditto` (and Xcode's `swift` and Icon Composer for the web app icons). No network, no PHP. Besides Xcode only programs that ship with macOS are used (zsh, `/usr/bin/perl`, `tar`, `ditto`, `openssl`, `osascript`).
@@ -125,20 +125,18 @@ Several Macs can run unpaired apps at the same time, each a master locally. **On
 - **Admin password:** stored only as a hash (`swift Web/tools/hash-password.swift`, PBKDF2-SHA256 with 600 000 rounds). A new hash does **not** invalidate agent or device tokens.
 - **The build checks** (`Web/tools/buildconfig.js`) that the file exists and is complete, that there are no unknown keys or placeholders, that server paths are absolute, that `agentOfflineAfterSeconds ≥ longPollSeconds + 5`, and (Web only) that the `.p8` is present and readable. Errors appear as normal Xcode errors.
 
-### Build number
+### Version and build number
 
-All targets of one build get **the same** build number `yyyyMMdd.HHmmss` (e.g. `20261201.183012`).
+All targets of one build get **the same** version and build number `yyyyMMdd.HHmmss` (e.g. `20261201.183012`). No target has version values of its own.
 
-- The aggregate target **"Generate Build Number"** has no dependencies and one run-script phase that always runs (`alwaysOutOfDate = 1`) and writes `$(PROJECT_TEMP_DIR)/BuildNumber.c`:
-  ```sh
-  mkdir -p "${PROJECT_TEMP_DIR}"
-  printf '#define BUILD_NUMBER_VALUE %s\n' "$(date '+%Y%m%d.%H%M%S')" > "${PROJECT_TEMP_DIR}/BuildNumber.c"
-  ```
-- **All other targets** depend on it: Mac app, iOS app, Share Extension, Web and the test target.
-- **Build settings** of every target with an Info.plist: `GENERATE_INFOPLIST_FILE = NO`, `INFOPLIST_FILE = <own file>`, `INFOPLIST_PREPROCESS = YES`, `INFOPLIST_PREFIX_HEADER = $(PROJECT_TEMP_DIR)/BuildNumber.c`.
-- **In every Info.plist:** `CFBundleShortVersionString` = `$(MARKETING_VERSION)` and `CFBundleVersion` = `BUILD_NUMBER_VALUE` – literally, without `$(…)`; the Info.plist preprocessor replaces the macro. `MARKETING_VERSION` is changed only by hand.
-- **Web:** `build.sh web` reads `BUILD_NUMBER_VALUE` from the same `BuildNumber.c`; outside Xcode (tests) it takes a fresh timestamp in the same format. The number becomes `buildNumber` in `server/config.json` (shown by the diagnostics) and names the archive folder: `20261201.183012` → `videoloader-2026-12-01-1830`.
-- **Consequences:** the iOS app and its extension always have the same `CFBundleVersion`, as Xcode requires for embedded extensions; separate builds of different schemes get different numbers; the Mac app shows `MARKETING_VERSION (build number)` in the About window and in the settings.
+- **`Config/Version.xcconfig`** (included by `Signing.xcconfig`, the base configuration) sets `MARKETING_VERSION`, changed only by hand, and includes the optional `Config/BuildNumber.xcconfig`.
+- **`Config/BuildNumber.xcconfig`** (ignored by git) contains `CURRENT_PROJECT_VERSION` and `KEEP_BUILD_NUMBER`. `Scripts/bump_build_number.sh` writes it.
+- Both files are in `Config/` and also linked at the top of the project navigator, `Version` first.
+- **The script is a build pre-action of every scheme** (Build › Pre-actions, "Provide build settings from" = the scheme's target). Pre-actions run before the build settings are read, so the new number already applies to the build being started. A run-script phase, even in an aggregate target, would be too late: its number would only apply to the next build. A new scheme needs the same pre-action.
+- **Keeping a number:** every build gets a new one unless `KEEP_BUILD_NUMBER = YES` is set. That holds for one build of any scheme; the script then resets it to `NO`.
+- **Errors:** Xcode neither shows the output of a pre-action nor stops the build if it fails. The script logs to `/tmp/videoloader-build-number.log`. Builds without a scheme (`xcodebuild -target`) keep the last number.
+- **Web:** `build.sh web` takes `CURRENT_PROJECT_VERSION` from the environment; outside Xcode (tests) it takes a fresh timestamp in the same format. The number becomes `buildNumber` in `server/config.json` (shown by the diagnostics) and names the archive folder: `20261201.183012` → `videoloader-2026-12-01-1830`.
+- **Consequences:** the iOS app and its extension always have the same `CFBundleVersion`, as Xcode requires for embedded extensions; the Mac app shows `MARKETING_VERSION (build number)` in the About window and in the settings.
 
 ## Mac app
 

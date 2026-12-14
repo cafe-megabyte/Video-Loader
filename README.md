@@ -93,7 +93,7 @@ Currently empty (`{}`); it must exist.
 | **iOS** | App and Share Extension; Run builds **Release** (logging via `os.Logger` / Console.app) | App Store / Ad Hoc |
 | **Web** | `videoloader-web/` in DerivedData | Organizer › Distribute Content › Built Products → `videoloader-<date>-<time>/` |
 
-All targets of one build share the build number `yyyyMMdd.HHmmss`; the Mac app shows it under "About" and in the settings, the relay diagnostics show it too. The web app's PNG icons are rendered from `Icon/VideoLoader.icon` during the build (needs Icon Composer, which is part of Xcode).
+All targets of one build share the build number `yyyyMMdd.HHmmss`. A pre-action of each scheme writes a new one to `Config/BuildNumber.xcconfig` (ignored by git) before every build. To keep the number for the next build, e.g. to give the Mac app the same one as the iOS app, set `KEEP_BUILD_NUMBER = YES` there; it resets itself to `NO`. The Mac app shows the number under "About" and in the settings, the relay diagnostics show it too. The web app's PNG icons are rendered from `Icon/VideoLoader.icon` during the build (needs Icon Composer, which is part of Xcode).
 
 ## Installing the relay
 
@@ -131,7 +131,7 @@ TEST_RUNNER_VIDEOLOADER_LIVE_TESTS=1 xcodebuild -project "Video Loader.xcodeproj
 
 ## Releasing the Mac app
 
-1. Set `MARKETING_VERSION` of the Mac target.
+1. Set `MARKETING_VERSION` in [`Config/Version.xcconfig`](Config/Version.xcconfig) (applies to all targets).
 2. Product › Archive (scheme **Mac**), then Organizer › Distribute App › Direct Distribution (Developer ID). Xcode signs, notarizes and staples the app.
 3. Pack it, e.g. `ditto -c -k --keepParent "Video Loader.app" "Video Loader.zip"`, and attach it to a GitHub release of the matching tag.
 4. The release notes should say that the app is MIT-licensed and contains ffmpeg/ffprobe (LGPL 2.1+, source in `Vendor/ffmpeg` of that tag and at ffmpeg.org) and QuickJS-ng (MIT).
