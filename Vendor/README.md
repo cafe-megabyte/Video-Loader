@@ -14,7 +14,7 @@ SHA-256 of the archives:
 28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd  quickjs-ng/quickjs-0.18.0.tar.gz
 ```
 
-**Not here:** yt-dlp. On first launch the Mac app downloads the official `yt-dlp_macos.zip` (yt-dlp's GitHub release, with its own Python), checks it against `SHA2-256SUMS` and the GitHub digest, unpacks it once to `~/Library/Application Support/VideoLoader/tools/yt-dlp/<version>/` and deletes the ZIP. It is the only exception to "no binaries".
+**Not here:** yt-dlp. On first launch the Mac app downloads the official `yt-dlp_macos.zip` (yt-dlp's GitHub release, with its own Python), checks it against `SHA2-256SUMS` and the GitHub digest, unpacks it once to `~/Library/Application Support/Video Loader/tools/yt-dlp/<version>/` and deletes the ZIP. It is the only exception to "no binaries".
 
 ## Updating
 

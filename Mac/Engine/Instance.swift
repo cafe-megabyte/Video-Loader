@@ -36,14 +36,14 @@ nonisolated struct Instance: Sendable {
 
     var keychainService: String { "\(Self.idPrefix).videoloader" + (isDefault ? "" : ".\(suffix)") }
 
-    /// ~/Library/Application Support/VideoLoader[-B]/
+    /// ~/Library/Application Support/Video Loader[-B]/
     var dataFolder: URL {
-        Self.applicationSupport.appendingPathComponent(isDefault ? "VideoLoader" : "VideoLoader-\(suffix)", isDirectory: true)
+        Self.applicationSupport.appendingPathComponent(isDefault ? "Video Loader" : "Video Loader-\(suffix)", isDirectory: true)
     }
 
-    /// Shared by all instances: ~/Library/Application Support/VideoLoader/tools/
+    /// Shared by all instances: ~/Library/Application Support/Video Loader/tools/
     static var toolsFolder: URL {
-        applicationSupport.appendingPathComponent("VideoLoader/tools", isDirectory: true)
+        applicationSupport.appendingPathComponent("Video Loader/tools", isDirectory: true)
     }
 
     var jobsFile: URL { dataFolder.appendingPathComponent("jobs.json") }

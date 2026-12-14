@@ -1,7 +1,7 @@
 import Foundation
 import VideoLoaderKit
 
-/// The job list on disk: ~/Library/Application Support/VideoLoader/jobs.json (Plan.md, "Quit and restart").
+/// The job list on disk: ~/Library/Application Support/Video Loader/jobs.json (Plan.md, "Quit and restart").
 struct JobStore {
     let file: URL
 

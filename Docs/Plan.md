@@ -186,10 +186,10 @@ All targets of one build get **the same** version and build number `yyyyMMdd.HHm
 
 ### Quit and restart
 
-- The list is stored as JSON in `~/Library/Application Support/VideoLoader/jobs.json`.
+- The list is stored as JSON in `~/Library/Application Support/Video Loader/jobs.json`.
 - **⌘Q with running downloads asks first.** Then SIGINT to all process groups, escalating as for cancel. The jobs stay stored as downloading or waiting.
 - On the next launch, running and waiting jobs **resume automatically**.
-- **After a crash:** `jobs.json` holds the PGID of every running job. Before resuming, the app ends groups that are still alive, but only if their process really is its own yt-dlp from `~/Library/Application Support/VideoLoader/tools/` (PIDs get reused).
+- **After a crash:** `jobs.json` holds the PGID of every running job. Before resuming, the app ends groups that are still alive, but only if their process really is its own yt-dlp from `~/Library/Application Support/Video Loader/tools/` (PIDs get reused).
 - If resuming fails, the job is listed as failed with "Wiederholen".
 
 ### Concurrent downloads
@@ -203,7 +203,7 @@ All targets of one build get **the same** version and build number `yyyyMMdd.HHm
 
 ### Second instance
 
-For LAN tests a second instance runs with `open -n "Video Loader.app" --args -instance B`. It has its own defaults suite, data folder (`~/Library/Application Support/VideoLoader-B/`), keychain service, Bonjour name and base folder. The tools are shared with the first instance.
+For LAN tests a second instance runs with `open -n "Video Loader.app" --args -instance B`. It has its own defaults suite, data folder (`~/Library/Application Support/Video Loader-B/`), keychain service, Bonjour name and base folder. The tools are shared with the first instance.
 
 ## Tools
 
@@ -219,7 +219,7 @@ For LAN tests a second instance runs with `open -n "Video Loader.app" --args -in
 | Tool | Source | Location |
 |---|---|---|
 | **ffmpeg, ffprobe** | Source archive from ffmpeg.org in `Vendor/ffmpeg/`, built by Xcode in about a minute, only against system libraries (zlib, bzip2, iconv, Secure Transport, VideoToolbox, AudioToolbox), `--disable-autodetect`, `PATH` without Homebrew. No external encoders: merging and remuxing only copy streams. Signed with Hardened Runtime, no entitlements | `Contents/Helpers/` |
-| **yt-dlp** | **`yt-dlp_macos.zip`** from the official GitHub release of the yt-dlp project. Not in the app, not in `Vendor/`. Downloaded on first launch, unpacked **once**, then the ZIP is deleted. It has its own Python, so the Mac needs **no Python** | `~/Library/Application Support/VideoLoader/tools/yt-dlp/<version>/` |
+| **yt-dlp** | **`yt-dlp_macos.zip`** from the official GitHub release of the yt-dlp project. Not in the app, not in `Vendor/`. Downloaded on first launch, unpacked **once**, then the ZIP is deleted. It has its own Python, so the Mac needs **no Python** | `~/Library/Application Support/Video Loader/tools/yt-dlp/<version>/` |
 | **QuickJS-ng** (`qjs`) | JavaScript runtime for YouTube. Source archive from quickjs-ng's GitHub releases in `Vendor/quickjs-ng/`, built by Xcode **without CMake**, signed with Hardened Runtime, no entitlements | `Contents/Helpers/qjs` |
 
 **Why `yt-dlp_macos`:**
@@ -261,7 +261,7 @@ For LAN tests a second instance runs with `open -n "Video Loader.app" --args -in
 - The app does **not** set `LSFileQuarantineEnabled`, so downloaded tools stay free of quarantine.
 - **Keychain:** agent token, LAN keys and APNs key live in the login keychain (file-based, `kSecUseDataProtectionKeychain` off). The data-protection keychain would need a provisioning profile with a keychain group on the Mac. With ad-hoc signed test builds macOS asks for keychain access once after every rebuild; with team signing it does not.
 - **Download base folder:** any path, default `~/Desktop/TMP/yt-dlp`. Because it is on the Desktop, macOS asks once for access to the Desktop folder; that permission also covers yt-dlp as a child process.
-- **Data folder:** `~/Library/Application Support/VideoLoader/` (`jobs.json`, `tools/`).
+- **Data folder:** `~/Library/Application Support/Video Loader/` (`jobs.json`, `tools/`).
 - `Info.plist` (Mac): `NSLocalNetworkUsageDescription`, `NSBonjourServices` (`_videoloader._tcp`, `_videoload-pair._tcp`), `NSAppleEventsUsageDescription`, `NSDesktopFolderUsageDescription`. `Info.plist` (iOS): URL scheme `videoloader`.
 
 ## Analysis

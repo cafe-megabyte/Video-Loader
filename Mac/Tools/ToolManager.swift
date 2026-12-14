@@ -6,7 +6,7 @@ import VideoLoaderKit
 /// Loads, checks and updates yt-dlp (`yt-dlp_macos.zip`, the only binary exception) and knows the helpers built
 /// from source in the bundle (ffmpeg, ffprobe, qjs). Plan.md, "Tools" and "Downloading and updating yt-dlp".
 ///
-/// Layout: ~/Library/Application Support/VideoLoader/tools/
+/// Layout: ~/Library/Application Support/Video Loader/tools/
 ///   state.json                       {"main": "<tag>", "alternative": "<tag>", "restoreAlternative": "<tag>"}
 ///   yt-dlp/<tag>/yt-dlp_macos        unpacked once, the ZIP is deleted afterwards
 @Observable

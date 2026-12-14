@@ -65,8 +65,8 @@ struct EngineTests {
         #expect(a.keychainService != b.keychainService)
         #expect(a.defaultBaseFolder != b.defaultBaseFolder)
         #expect(b.defaultsSuiteName != nil)
-        #expect(b.dataFolder.lastPathComponent == "VideoLoader-B")
-        #expect(Instance.toolsFolder.path.hasSuffix("VideoLoader/tools"))
+        #expect(b.dataFolder.lastPathComponent == "Video Loader-B")
+        #expect(Instance.toolsFolder.path.hasSuffix("Video Loader/tools"))
     }
 
     @Test("LAN client: yt-dlp is removed (a running version afterwards), alternative remembered for later, nothing downloaded")
